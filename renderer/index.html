@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <button class="icon-btn" id="themeToggle" title="切换主题">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+      <h1 class="app-title">番茄钟</h1>
+      <button class="icon-btn" id="statsToggle" title="统计">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="12" width="4" height="9"/>
+          <rect x="10" y="7" width="4" height="14"/>
+          <rect x="17" y="3" width="4" height="18"/>
+        </svg>
+      </button>
+    </header>
+
+    <main class="timer-section">
+      <div class="progress-ring-container">
+        <svg class="progress-ring" viewBox="0 0 200 200">
+          <circle class="progress-ring__bg" cx="100" cy="100" r="90"/>
+          <circle class="progress-ring__fill" cx="100" cy="100" r="90" id="progressCircle"/>
+        </svg>
+        <div class="timer-display" id="timerDisplay">25:00</div>
+        <div class="mode-label" id="modeLabel">专注</div>
+      </div>
+
+      <div class="controls">
+        <button class="btn btn--primary" id="btnStart">开始</button>
+        <button class="btn btn--secondary hidden" id="btnPause">暂停</button>
+        <button class="btn btn--ghost" id="btnReset">重置</button>
+      </div>
+    </main>
+
+    <section class="settings-panel">
+      <div class="setting-row">
+        <label for="workDuration">工作时长（分）</label>
+        <input type="number" id="workDuration" min="1" max="120" value="25">
+      </div>
+      <div class="setting-row">
+        <label for="breakDuration">休息时长（分）</label>
+        <input type="number" id="breakDuration" min="1" max="60" value="5">
+      </div>
+    </section>
+
+    <footer class="stats-panel" id="statsPanel">
+      <div class="stat-today">
+        <span class="stat-number" id="statToday">0</span>
+        <span class="stat-label">今日完成</span>
+      </div>
+      <div class="stat-history" id="statHistory"></div>
+    </footer>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
